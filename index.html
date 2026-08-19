@@ -1,484 +1,269 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>코칭을 통한 성장 : 함께 일하는 방식을 바꾸다 - 우리회사 맞춤</title>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root{--primary:#0a1f3d;--secondary:#163a64;--accent:#f59e0b;--accent-light:#fcd34d;--accent-dark:#d97706;--light:#fff;--dark:#050d1a;--gray:#4a5568;--text-dark:#1a202c;--siemens-teal:#009999;--autodesk-orange:#ff6600;--gradient-1:linear-gradient(135deg,#0a1f3d 0%,#163a64 50%,#1e4976 100%);--gradient-accent:linear-gradient(135deg,#f59e0b 0%,#d97706 100%)}
-        *{margin:0;padding:0;box-sizing:border-box}
-        html{scroll-behavior:smooth}
-        body{font-family:'Noto Sans KR',sans-serif;background:var(--light);color:var(--text-dark);font-size:19px;line-height:1.7;-webkit-font-smoothing:antialiased}
-        .slide{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;padding:100px 100px 130px;overflow:hidden}
-        .slide-content{max-width:1400px;width:100%;z-index:10}
-        .page-header{position:absolute;top:35px;left:50px;font-size:1.05rem;font-weight:700;color:rgba(255,255,255,.95);z-index:100;background:rgba(0,0,0,.35);padding:12px 24px;border-radius:10px;backdrop-filter:blur(5px)}
-        .slide-content-page .page-header,.slide-agenda .page-header{color:var(--primary);background:rgba(10,31,61,.08)}
-        .page-footer{position:absolute;bottom:35px;left:50%;transform:translateX(-50%);font-size:1.1rem;font-weight:600;color:rgba(255,255,255,.85);z-index:100;text-align:center}
-        .slide-content-page .page-footer,.slide-agenda .page-footer{color:var(--gray)}
-        .nav{position:fixed;right:30px;top:50%;transform:translateY(-50%);z-index:1000;display:flex;flex-direction:column;gap:12px}
-        .nav-dot{width:12px;height:12px;border-radius:50%;background:rgba(26,54,93,.35);cursor:pointer;transition:all .3s}
-        .nav-dot:hover,.nav-dot.active{background:var(--accent);transform:scale(1.5);box-shadow:0 0 20px rgba(245,158,11,.6)}
-        .slide-title{background:var(--gradient-1);color:#fff;text-align:center}
-        .company-name{font-size:1.3rem;letter-spacing:4px;text-transform:uppercase;opacity:.95;margin-bottom:20px;font-weight:600}
-        .main-title{font-family:'Playfair Display',serif;font-size:4.8rem;font-weight:700;line-height:1.15;margin-bottom:30px;text-shadow:0 4px 40px rgba(0,0,0,.35)}
-        .main-title span{color:var(--accent-light)}
-        .subtitle{font-size:1.8rem;font-weight:400;opacity:.95;margin-bottom:25px}
-        .subtitle-sub{font-size:1.2rem;opacity:.85;margin-bottom:50px}
-        .presenter-info{display:inline-flex;align-items:center;gap:45px;padding:35px 60px;background:rgba(255,255,255,.12);backdrop-filter:blur(15px);border-radius:22px;border:1px solid rgba(255,255,255,.2)}
-        .presenter-info .divider{width:2px;height:50px;background:rgba(255,255,255,.35)}
-        .presenter-detail{text-align:left}
-        .presenter-label{font-size:.95rem;opacity:.8;margin-bottom:8px;font-weight:500}
-        .presenter-value{font-size:1.35rem;font-weight:700}
-        .date-badge{position:absolute;top:35px;right:50px;background:var(--accent);padding:18px 30px;border-radius:12px;font-weight:800;font-size:1.15rem;box-shadow:0 6px 25px rgba(245,158,11,.45)}
-        .partner-badges{display:flex;justify-content:center;gap:25px;margin-top:35px}
-        .partner-badge{background:rgba(255,255,255,.15);padding:10px 22px;border-radius:8px;font-size:.95rem;font-weight:600}
-        .partner-badge.siemens{border-left:4px solid var(--siemens-teal)}
-        .partner-badge.autodesk{border-left:4px solid var(--autodesk-orange)}
-        .section-number{font-family:'Playfair Display',serif;font-size:10rem;font-weight:700;color:var(--accent);opacity:.1;position:absolute;top:50px;left:70px;line-height:1}
-        .section-title{font-size:3.2rem;font-weight:800;color:var(--primary);margin-bottom:45px;position:relative}
-        .section-title::after{content:'';position:absolute;bottom:-16px;left:0;width:90px;height:5px;background:var(--gradient-accent);border-radius:3px}
-        .slide-title .section-title,.slide-quote .section-title,.slide-closing .section-title{color:#fff}
-        .slide-agenda{background:linear-gradient(135deg,#f8fafc 0%,#e8eef5 100%)}
-        .agenda-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-        .agenda-item{background:#fff;padding:32px;border-radius:20px;box-shadow:0 14px 45px rgba(0,0,0,.1);transition:all .4s;position:relative;overflow:hidden}
-        .agenda-item::before{content:'';position:absolute;top:0;left:0;width:5px;height:100%;background:var(--gradient-accent)}
-        .agenda-item:hover{transform:translateY(-8px);box-shadow:0 22px 60px rgba(0,0,0,.15)}
-        .agenda-item.highlight-case{background:linear-gradient(135deg,#fff7ed 0%,#ffedd5 100%)}
-        .agenda-item.highlight-case::before{background:linear-gradient(135deg,#ea580c 0%,#c2410c 100%)}
-        .agenda-number{font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:var(--accent);margin-bottom:12px;line-height:1}
-        .agenda-title{font-size:1.3rem;font-weight:700;color:var(--primary);margin-bottom:10px}
-        .agenda-desc{font-size:1rem;color:var(--gray);line-height:1.65}
-        .slide-content-page{background:#fff}
-        .two-column{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
-        .visual-box{background:var(--gradient-1);border-radius:28px;padding:50px;color:#fff;position:relative;overflow:hidden;box-shadow:0 22px 70px rgba(10,31,61,.35)}
-        .icon-large{font-size:4.5rem;margin-bottom:25px}
-        .visual-title{font-size:2rem;font-weight:700;margin-bottom:20px}
-        .visual-text{font-size:1.15rem;opacity:.95;line-height:1.9}
-        .content-list{list-style:none}
-        .content-list li{display:flex;align-items:flex-start;gap:22px;padding:22px 0;border-bottom:2px solid #e8eef5}
-        .content-list li:last-child{border-bottom:none}
-        .list-icon{width:55px;height:55px;background:var(--gradient-accent);border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.7rem;flex-shrink:0;box-shadow:0 8px 25px rgba(245,158,11,.35)}
-        .list-content h4{font-size:1.35rem;font-weight:700;color:var(--primary);margin-bottom:8px}
-        .list-content p{color:var(--gray);line-height:1.75;font-size:1.05rem}
-        .case-container{display:grid;grid-template-columns:1fr 1fr;gap:35px}
-        .case-box{background:#fff;border-radius:25px;padding:45px;box-shadow:0 18px 55px rgba(0,0,0,.12);position:relative;overflow:hidden}
-        .case-box::before{content:'';position:absolute;top:0;left:0;right:0;height:5px}
-        .case-box.sales::before{background:linear-gradient(90deg,var(--autodesk-orange) 0%,#ff8533 100%)}
-        .case-box.support::before{background:linear-gradient(90deg,var(--siemens-teal) 0%,#00b3b3 100%)}
-        .case-badge{display:inline-block;padding:7px 16px;border-radius:18px;font-size:.85rem;font-weight:700;margin-bottom:18px}
-        .case-box.sales .case-badge{background:rgba(255,102,0,.1);color:var(--autodesk-orange)}
-        .case-box.support .case-badge{background:rgba(0,153,153,.1);color:var(--siemens-teal)}
-        .case-title{font-size:1.7rem;font-weight:700;color:var(--primary);margin-bottom:22px}
-        .case-scenario{background:#f8fafc;border-radius:14px;padding:22px;margin-bottom:22px}
-        .case-scenario-title{font-size:.95rem;font-weight:700;color:var(--gray);margin-bottom:10px}
-        .case-scenario p{font-size:1rem;color:var(--text-dark);line-height:1.75}
-        .coaching-approach{margin-top:22px}
-        .coaching-approach-title{font-size:1.05rem;font-weight:700;color:var(--accent-dark);margin-bottom:12px}
-        .coaching-question{background:linear-gradient(135deg,#fef3c7 0%,#fde68a 100%);border-left:4px solid var(--accent);padding:12px 18px;margin-bottom:10px;border-radius:0 10px 10px 0;font-size:1rem;color:var(--text-dark);font-weight:500}
-        .coaching-result{background:linear-gradient(135deg,#d1fae5 0%,#a7f3d0 100%);border-radius:10px;padding:18px;margin-top:18px}
-        .coaching-result-title{font-size:.95rem;font-weight:700;color:#047857;margin-bottom:8px}
-        .coaching-result p{font-size:.95rem;color:#065f46;line-height:1.65}
-        .comparison-container{display:grid;grid-template-columns:1fr auto 1fr;gap:35px;align-items:stretch}
-        .comparison-box{background:#fff;border-radius:24px;padding:45px;box-shadow:0 16px 55px rgba(0,0,0,.12)}
-        .comparison-box.highlight{background:var(--gradient-1);color:#fff;transform:scale(1.03);box-shadow:0 25px 80px rgba(10,31,61,.35)}
-        .comparison-title{font-size:1.9rem;font-weight:700;margin-bottom:30px}
-        .comparison-list{list-style:none}
-        .comparison-list li{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:1.15rem;font-weight:500}
-        .comparison-box:not(.highlight) .comparison-list li{border-color:#e8eef5;color:var(--text-dark)}
-        .vs-circle{width:70px;height:70px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:1.4rem;align-self:center;box-shadow:0 10px 35px rgba(245,158,11,.45)}
-        .star-container{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
-        .star-item{background:#fff;border-radius:24px;padding:45px 35px;text-align:center;box-shadow:0 18px 55px rgba(0,0,0,.12);transition:all .4s}
-        .star-item:hover{transform:translateY(-12px);box-shadow:0 28px 75px rgba(0,0,0,.18)}
-        .star-letter{font-family:'Playfair Display',serif;font-size:6rem;font-weight:700;background:var(--gradient-accent);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:18px;line-height:1}
-        .star-word{font-size:1.6rem;font-weight:700;color:var(--primary);margin-bottom:8px}
-        .star-korean{font-size:1.2rem;color:var(--accent-dark);margin-bottom:22px;font-weight:600}
-        .star-desc{color:var(--gray);line-height:1.8;font-size:1rem}
-        .three-cs-container{display:flex;justify-content:center;gap:45px}
-        .cs-item{width:300px;height:300px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;transition:all .4s;box-shadow:0 25px 60px rgba(0,0,0,.22)}
-        .cs-item:nth-child(1){background:linear-gradient(135deg,#f59e0b 0%,#d97706 100%)}
-        .cs-item:nth-child(2){background:linear-gradient(135deg,#0a1f3d 0%,#163a64 100%);transform:translateY(-35px)}
-        .cs-item:nth-child(3){background:linear-gradient(135deg,#059669 0%,#047857 100%)}
-        .cs-item:hover{transform:scale(1.08)}
-        .cs-item:nth-child(2):hover{transform:translateY(-35px) scale(1.08)}
-        .cs-letter{font-family:'Playfair Display',serif;font-size:4.5rem;font-weight:700;margin-bottom:12px}
-        .cs-word{font-size:1.45rem;font-weight:700;margin-bottom:8px}
-        .cs-korean{font-size:1.1rem;opacity:.95;font-weight:500}
-        .slide-quote{background:var(--gradient-1);color:#fff;text-align:center}
-        .quote-mark{font-family:'Playfair Display',serif;font-size:12rem;opacity:.12;line-height:.5;margin-bottom:45px}
-        .quote-text{font-size:2.6rem;font-weight:400;line-height:1.7;max-width:950px;margin:0 auto 45px}
-        .quote-text strong{color:var(--accent-light);font-weight:700}
-        .quote-source{font-size:1.35rem;opacity:.85;font-weight:500}
-        .new-year-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-        .new-year-item{background:#fff;border-radius:24px;padding:45px;text-align:center;box-shadow:0 18px 55px rgba(0,0,0,.12);transition:all .4s}
-        .new-year-item:hover{transform:translateY(-10px);box-shadow:0 28px 75px rgba(0,0,0,.18)}
-        .new-year-icon{width:90px;height:90px;background:var(--gradient-accent);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 25px;font-size:2.8rem;box-shadow:0 14px 38px rgba(245,158,11,.35)}
-        .new-year-title{font-size:1.65rem;font-weight:700;color:var(--primary);margin-bottom:18px}
-        .new-year-desc{color:var(--gray);line-height:1.95;font-size:1.05rem}
-        .action-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px}
-        .action-card{background:#fff;border-radius:24px;padding:40px;box-shadow:0 18px 55px rgba(0,0,0,.12);display:flex;align-items:flex-start;gap:25px;transition:all .3s}
-        .action-card:hover{transform:translateY(-7px);box-shadow:0 28px 75px rgba(0,0,0,.16)}
-        .action-number{width:65px;height:65px;background:var(--gradient-1);border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;flex-shrink:0;box-shadow:0 10px 30px rgba(10,31,61,.35)}
-        .action-content h4{font-size:1.45rem;font-weight:700;color:var(--primary);margin-bottom:12px}
-        .action-content p{color:var(--gray);line-height:1.85;font-size:1.05rem}
-        .slide-closing{background:var(--gradient-1);color:#fff;text-align:center}
-        .closing-title{font-family:'Playfair Display',serif;font-size:4.2rem;font-weight:700;margin-bottom:32px;line-height:1.25}
-        .closing-subtitle{font-size:1.9rem;font-weight:400;margin-bottom:60px;opacity:.95}
-        .cit-badge{display:inline-block;background:rgba(255,255,255,.12);backdrop-filter:blur(15px);padding:28px 55px;border-radius:18px;margin-bottom:45px;border:1px solid rgba(255,255,255,.2)}
-        .cit-text{font-size:1.15rem;opacity:.85;margin-bottom:8px;font-weight:500}
-        .cit-name{font-size:1.55rem;font-weight:700}
-        .thank-you{font-family:'Playfair Display',serif;font-size:7rem;font-weight:700;opacity:.07;margin-top:45px}
-        .skill-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
-        .skill-card{background:#fff;border-radius:24px;padding:40px 30px;text-align:center;box-shadow:0 14px 45px rgba(0,0,0,.1);transition:all .3s}
-        .skill-card:hover{transform:translateY(-9px);box-shadow:0 24px 65px rgba(0,0,0,.15)}
-        .skill-icon{width:90px;height:90px;background:var(--gradient-1);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 22px;font-size:2.4rem;box-shadow:0 12px 35px rgba(10,31,61,.35)}
-        .skill-name{font-size:1.4rem;font-weight:700;color:var(--primary);margin-bottom:12px}
-        .skill-desc{font-size:1rem;color:var(--gray);line-height:1.8}
-        .flow-container{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:45px}
-        .flow-item{background:#fff;padding:25px 40px;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.1);text-align:center;font-size:1.2rem;font-weight:600}
-        .flow-item.highlight{background:var(--gradient-accent);color:#fff;box-shadow:0 14px 45px rgba(245,158,11,.45)}
-        .flow-arrow{font-size:2.4rem;color:var(--accent)}
-        .highlight-box{background:var(--gradient-1);color:#fff;padding:35px 55px;border-radius:18px;text-align:center;margin-top:45px;box-shadow:0 20px 60px rgba(10,31,61,.35)}
-        .highlight-box p{font-size:1.35rem;margin:0;line-height:1.8;font-weight:500}
-        .intro-text{color:var(--gray);margin-bottom:40px;font-size:1.25rem;line-height:1.8}
-        .company-context{background:linear-gradient(135deg,#eff6ff 0%,#dbeafe 100%);border-left:5px solid var(--secondary);padding:25px 35px;border-radius:0 18px 18px 0;margin-bottom:35px}
-        .company-context p{font-size:1.1rem;color:var(--primary);line-height:1.75;margin:0}
-        .narration-toggle{position:fixed;bottom:22px;left:22px;width:52px;height:52px;background:var(--accent);color:#fff;border:none;border-radius:50%;cursor:pointer;font-size:1.4rem;font-weight:800;z-index:1001;box-shadow:0 7px 25px rgba(245,158,11,.5);transition:all .3s;display:flex;align-items:center;justify-content:center}
-        .narration-toggle:hover{transform:scale(1.1);box-shadow:0 10px 35px rgba(245,158,11,.6)}
-        .narration-panel{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(180deg,rgba(10,31,61,.98) 0%,rgba(5,13,26,.99) 100%);color:#fff;padding:28px 55px;transform:translateY(100%);transition:transform .4s;z-index:1000;max-height:42vh;overflow-y:auto;box-shadow:0 -12px 55px rgba(0,0,0,.4)}
-        .narration-panel.active{transform:translateY(0)}
-        .narration-content{max-width:1150px;margin:0 auto}
-        .narration-title{font-size:1.15rem;font-weight:700;color:var(--accent-light);margin-bottom:15px}
-        .narration-text{font-size:1.15rem;line-height:2;opacity:.95}
-        .close-narration{position:absolute;top:22px;right:32px;background:rgba(255,255,255,.1);border:none;color:#fff;width:45px;height:45px;border-radius:50%;cursor:pointer;font-size:1.7rem;display:flex;align-items:center;justify-content:center;transition:all .3s}
-        .close-narration:hover{background:rgba(255,255,255,.2)}
-        @media print{.slide{page-break-after:always;min-height:100vh}.nav,.narration-panel,.narration-toggle{display:none}}
-        @media(max-width:1200px){.slide{padding:80px 45px 100px}.main-title{font-size:3.4rem}.agenda-grid,.star-container,.skill-cards{grid-template-columns:repeat(2,1fr)}.comparison-container,.case-container{grid-template-columns:1fr}.vs-circle{display:none}}
-        @media(max-width:768px){.two-column{grid-template-columns:1fr}.three-cs-container{flex-direction:column;align-items:center}.cs-item:nth-child(2){transform:none}.nav{display:none}}
-    </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Creative event landing page template inspired by editorial conference websites." />
+  <title>Creative Heat — Event Template</title>
+  <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-    <nav class="nav">
-        <div class="nav-dot active" onclick="scrollToSlide(0)"></div>
-        <div class="nav-dot" onclick="scrollToSlide(1)"></div>
-        <div class="nav-dot" onclick="scrollToSlide(2)"></div>
-        <div class="nav-dot" onclick="scrollToSlide(3)"></div>
-        <div class="nav-dot" onclick="scrollToSlide(4)"></div>
-        <div class="nav-dot" onclick="scrollToSlide(5)"></div>
-        <div class="nav-dot" onclick="scrollToSlide(6)"></div>
-        <div class="nav-dot" onclick="scrollToSlide(7)"></div>
-        <div class="nav-dot" onclick="scrollToSlide(8)"></div>
-        <div class="nav-dot" onclick="scrollToSlide(9)"></div>
-        <div class="nav-dot" onclick="scrollToSlide(10)"></div>
-        <div class="nav-dot" onclick="scrollToSlide(11)"></div>
-        <div class="nav-dot" onclick="scrollToSlide(12)"></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="Creative Heat home">
+      <span class="brand-dot"></span>
+      <span>CREATIVE HEAT</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav">
+      MENU
+    </button>
+
+    <nav class="main-nav" id="mainNav" aria-label="주요 메뉴">
+      <a href="#about">about</a>
+      <a href="#program">program</a>
+      <a href="#speakers">speakers</a>
+      <a href="#event">event</a>
+      <a href="#faq">FAQ</a>
     </nav>
-    <button class="narration-toggle" onclick="toggleNarration()" title="나레이션 보기 (N키)">N</button>
-    <div class="narration-panel" id="narrationPanel">
-        <button class="close-narration" onclick="toggleNarration()">×</button>
-        <div class="narration-content">
-            <div class="narration-title">🎤 현재 슬라이드 나레이션</div>
-            <p class="narration-text" id="narrationText"></p>
-        </div>
+
+    <a class="header-cta" href="#event">REGISTER ↗</a>
+  </header>
+
+  <main>
+    <section class="hero section-grid" aria-labelledby="heroTitle">
+      <div class="hero-kicker mono">THE CREATIVE HEATWAVE / 2026</div>
+
+      <div class="hero-title-wrap">
+        <p class="hero-eyebrow">IDEAS → PROCESS → IMPACT</p>
+        <h1 id="heroTitle">CREATIVE<br />HEAT</h1>
+      </div>
+
+      <div class="temperature-orbit" aria-label="creative temperature 2026 degrees">
+        <span class="temp-number">2026</span>
+        <span class="temp-unit">°C</span>
+        <span class="orbit-label">YOUR IDEAS ARE GETTING WARMER</span>
+      </div>
+
+      <div class="hero-meta">
+        <p>08.20 THU — 08.21 FRI</p>
+        <p>YOUR CITY / MAIN HALL</p>
+      </div>
+
+      <div class="hero-actions">
+        <a class="button button-solid" href="#program">SEE PROGRAM ↘</a>
+        <a class="button button-outline" href="#event">GET A PASS ↗</a>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>BRANDING</span><span>AI</span><span>MOTION</span><span>PRINT</span><span>STRATEGY</span><span>VISUAL SYSTEMS</span>
+        <span>BRANDING</span><span>AI</span><span>MOTION</span><span>PRINT</span><span>STRATEGY</span><span>VISUAL SYSTEMS</span>
+      </div>
     </div>
 
-    <!-- Slide 1: Title -->
-    <section class="slide slide-title" id="slide-0" data-narration="안녕하십니까, 우리회사 오토데스크팀 황순환 상무입니다. 2026년 새해를 맞이하여 '코칭을 통한 성장: 함께 일하는 방식을 바꾸다'라는 주제로 발표를 준비했습니다. 우리회사는 1998년 설립 이래 27년간 SIEMENS와 AUTODESK의 공식 파트너로서 제조산업의 성장을 함께 이끌어왔습니다. 오늘 발표는 우리회사의 목표 달성과 임직원 여러분의 발전을 위해 준비했습니다. 저는 작년에 CiT코칭연구소에서 3Cs Basic 코칭 입문 과정을 이수하면서, 코칭이 고객과의 소통에서 얼마나 강력한 도구가 될 수 있는지 깨달았습니다. 특히 솔루션 공급사로서 신규 고객 상담과 기존 고객 기술지원에 코칭 기법을 적용하면 큰 효과를 볼 수 있습니다.">
-        <div class="page-header">이디앤씨 2026 월요발표</div>
-        <div class="date-badge">2026년 1월</div>
-        <div class="slide-content">
-            <div class="company-name">우리회사 오토데스크팀 기술부서</div>
-            <h1 class="main-title">코칭을 통한 <span>성장</span><br>함께 일하는 방식을 바꾸다</h1>
-            <p class="subtitle">새해, 새로운 시작을 위한 코칭 마인드셋</p>
-            <p class="subtitle-sub">우리회사 목표 달성과 임직원 발전을 위한 코칭 활용법</p>
-            <div class="presenter-info">
-                <div class="presenter-detail"><div class="presenter-label">발표자</div><div class="presenter-value">황순환 상무</div></div>
-                <div class="divider"></div>
-                <div class="presenter-detail"><div class="presenter-label">소속</div><div class="presenter-value">우리회사 오토데스크팀</div></div>
-                <div class="divider"></div>
-                <div class="presenter-detail"><div class="presenter-label">교육 이수</div><div class="presenter-value">CiT코칭연구소 3Cs Basic</div></div>
-            </div>
-            <div class="partner-badges">
-                <div class="partner-badge siemens">SIEMENS 공식 파트너</div>
-                <div class="partner-badge autodesk">AUTODESK 공식 파트너</div>
-            </div>
-        </div>
-        <div class="page-footer">코칭을 통한 성장 : 함께 일하는 방식을 바꾸다</div>
+    <section class="intro section-grid" id="about">
+      <div class="section-label mono">01 / ABOUT</div>
+      <div class="intro-copy">
+        <h2>좋은 결과물은<br />좋은 과정에서 시작된다.</h2>
+        <p>
+          이 페이지는 컨퍼런스, 전시, 해커톤, 동아리 행사처럼 “한 번에 분위기를 보여줘야 하는”
+          이벤트를 위한 랜딩 페이지 템플릿이야. 큰 타이포그래피, 편집 디자인식 그리드,
+          강한 포인트 컬러와 섹션 전환을 중심으로 구성했어.
+        </p>
+      </div>
+
+      <div class="intro-cards">
+        <article class="mini-card acid">
+          <span class="mono">SECTION A</span>
+          <h3>EXPAND</h3>
+          <p>새로운 도구와 시각으로 아이디어를 확장하는 세션.</p>
+        </article>
+        <article class="mini-card orange">
+          <span class="mono">SECTION B</span>
+          <h3>EXECUTE</h3>
+          <p>아이디어를 실제 결과물과 비즈니스로 연결하는 세션.</p>
+        </article>
+      </div>
     </section>
 
-    <!-- Slide 2: Agenda -->
-    <section class="slide slide-agenda" id="slide-1" data-narration="오늘 발표는 총 8가지 주제로 구성되어 있습니다. 먼저 코칭이 무엇인지 살펴보고, 왜 우리회사에 코칭이 필요한지 이야기하겠습니다. 세 번째로 STAR 대화모델을 소개하고, 네 번째로 코칭의 핵심 스킬을 알아보겠습니다. 다섯 번째와 여섯 번째가 오늘의 핵심입니다. 우리회사가 SIEMENS와 AUTODESK 솔루션을 공급하는 회사로서 신규 고객 상담 시 코칭 적용 사례와 기존 고객 기술지원 시 코칭 적용 사례를 구체적으로 다루겠습니다. 특히 Moldflow, Inventor, PADS 등 우리 솔루션과 관련된 실제 상황을 예시로 들겠습니다.">
-        <div class="page-header">이디앤씨 2026 월요발표</div>
-        <span class="section-number">01</span>
-        <div class="slide-content">
-            <h2 class="section-title">오늘의 아젠다</h2>
-            <div class="agenda-grid">
-                <div class="agenda-item"><div class="agenda-number">01</div><h3 class="agenda-title">코칭이란 무엇인가?</h3><p class="agenda-desc">티칭, 멘토링과의 차이를 통해 코칭의 본질 이해</p></div>
-                <div class="agenda-item"><div class="agenda-number">02</div><h3 class="agenda-title">왜 코칭인가?</h3><p class="agenda-desc">우리회사와 임직원 성장에 코칭이 필요한 이유</p></div>
-                <div class="agenda-item"><div class="agenda-number">03</div><h3 class="agenda-title">STAR 대화모델</h3><p class="agenda-desc">CiT코칭연구소의 검증된 코칭 프레임워크</p></div>
-                <div class="agenda-item"><div class="agenda-number">04</div><h3 class="agenda-title">코칭 핵심 스킬</h3><p class="agenda-desc">경청, 질문, 인정, 피드백의 기술</p></div>
-                <div class="agenda-item highlight-case"><div class="agenda-number">05</div><h3 class="agenda-title">🎯 신규 고객 상담</h3><p class="agenda-desc">첫 미팅에서 코칭으로 고객 니즈 파악하기</p></div>
-                <div class="agenda-item highlight-case"><div class="agenda-number">06</div><h3 class="agenda-title">🔧 기술지원 적용</h3><p class="agenda-desc">기존 고객 지원 시 코칭으로 문제 해결 돕기</p></div>
-                <div class="agenda-item"><div class="agenda-number">07</div><h3 class="agenda-title">3Cs 철학 & 새해 적용</h3><p class="agenda-desc">호기심, 헌신, 용기로 목표 달성</p></div>
-                <div class="agenda-item"><div class="agenda-number">08</div><h3 class="agenda-title">우리 조직 실천</h3><p class="agenda-desc">함께 일하는 방식을 바꾸는 구체적 행동</p></div>
-            </div>
+    <section class="program" id="program" aria-labelledby="programTitle">
+      <div class="program-head section-grid">
+        <div class="section-label mono">02 / PROGRAM</div>
+        <h2 id="programTitle">TWO DAYS.<br />ONE HOT GRID.</h2>
+        <p>아래 텍스트만 바꾸면 행사 타임테이블로 바로 쓸 수 있어.</p>
+      </div>
+
+      <div class="schedule" role="table" aria-label="event schedule">
+        <div class="schedule-row schedule-header" role="row">
+          <div role="columnheader">TIME</div>
+          <div role="columnheader">DAY 01 / EXPAND</div>
+          <div role="columnheader">DAY 02 / EXECUTE</div>
         </div>
-        <div class="page-footer">코칭을 통한 성장 : 함께 일하는 방식을 바꾸다</div>
+        <div class="schedule-row" role="row">
+          <div class="mono" role="cell">12:00 — 13:00</div>
+          <div role="cell"><strong>REGISTRATION</strong><span>Doors open / check-in</span></div>
+          <div role="cell"><strong>REGISTRATION</strong><span>Doors open / check-in</span></div>
+        </div>
+        <div class="schedule-row" role="row">
+          <div class="mono" role="cell">13:00 — 13:45</div>
+          <div role="cell"><strong>Designing a Clear Idea</strong><span>Speaker 01 / Creative Director</span></div>
+          <div role="cell"><strong>Design as a Business Tool</strong><span>Speaker 05 / Brand Strategist</span></div>
+        </div>
+        <div class="schedule-row" role="row">
+          <div class="mono" role="cell">13:55 — 14:40</div>
+          <div role="cell"><strong>Brand Systems That Move</strong><span>Speaker 02 / Designer</span></div>
+          <div role="cell"><strong>From Concept to Production</strong><span>Speaker 06 / Producer</span></div>
+        </div>
+        <div class="schedule-row" role="row">
+          <div class="mono" role="cell">14:50 — 15:35</div>
+          <div role="cell"><strong>Motion With a Reason</strong><span>Speaker 03 / Motion Director</span></div>
+          <div role="cell"><strong>Details People Can Feel</strong><span>Speaker 07 / Maker</span></div>
+        </div>
+        <div class="schedule-row" role="row">
+          <div class="mono" role="cell">15:45 — 16:30</div>
+          <div role="cell"><strong>Creative Work in the AI Era</strong><span>Speaker 04 / AI Creator</span></div>
+          <div role="cell"><strong>Output Without Surprises</strong><span>Speaker 08 / Visual Designer</span></div>
+        </div>
+      </div>
     </section>
 
-    <!-- Slide 3: What is Coaching -->
-    <section class="slide slide-content-page" id="slide-2" data-narration="코칭이란 무엇일까요? 코칭은 코치와 코칭을 받는 사람이 동등한 파트너로서 함께 목표를 설정하고, 그 목표를 달성할 수 있도록 지원하는 과정입니다. 우리회사 맥락에서 보면, 고객에게 솔루션을 판매할 때 우리가 답을 먼저 제시하는 것이 아니라, 고객이 스스로 자신의 진짜 문제와 필요를 발견하도록 돕는 것입니다. 이것이 코칭의 핵심 철학입니다. 답은 상대방 안에 있습니다. 우리가 Moldflow나 Inventor 전문가라 할지라도, 고객의 현장 상황과 진짜 니즈는 고객 자신이 가장 잘 알고 있습니다. 우리의 역할은 질문과 경청을 통해 그것을 끌어내는 것입니다.">
-        <div class="page-header">이디앤씨 2026 월요발표</div>
-        <span class="section-number">02</span>
-        <div class="slide-content">
-            <h2 class="section-title">코칭이란 무엇인가?</h2>
-            <div class="company-context"><p>💡 우리회사는 SIEMENS, AUTODESK 솔루션을 공급하며 고객의 비즈니스를 서포트합니다.<br>코칭은 고객이 <strong>스스로 진짜 필요를 발견</strong>하도록 돕는 강력한 도구입니다.</p></div>
-            <div class="two-column">
-                <div class="visual-box">
-                    <div class="icon-large">🎯</div>
-                    <h3 class="visual-title">코칭의 정의</h3>
-                    <p class="visual-text">코칭은 코치와 코칭을 받는 사람이 <strong>파트너</strong>를 이루어, 스스로 목표를 설정하고 효과적으로 달성하며, <strong>성장</strong>할 수 있도록 지원하는 과정입니다.</p>
-                    <br><p class="visual-text" style="opacity:.85;font-style:italic">"고객이 스스로 자신의 문제와 해결책을 발견하도록 돕는 것"</p>
-                </div>
-                <ul class="content-list">
-                    <li><div class="list-icon">💡</div><div class="list-content"><h4>답은 고객 안에 있다</h4><p>우리가 전문가여도 고객의 현장 상황은 고객이 가장 잘 압니다.</p></div></li>
-                    <li><div class="list-icon">🤝</div><div class="list-content"><h4>수평적 파트너 관계</h4><p>갑을 관계가 아닌 함께 문제를 해결하는 파트너로서 신뢰 구축</p></div></li>
-                    <li><div class="list-icon">🚀</div><div class="list-content"><h4>미래 지향적 접근</h4><p>과거 문제보다 "앞으로 어떻게 할 것인가"에 집중합니다.</p></div></li>
-                </ul>
-            </div>
-        </div>
-        <div class="page-footer">코칭을 통한 성장 : 함께 일하는 방식을 바꾸다</div>
+    <section class="speakers" id="speakers" aria-labelledby="speakersTitle">
+      <div class="speakers-head section-grid">
+        <div class="section-label mono">03 / SPEAKERS</div>
+        <h2 id="speakersTitle">PEOPLE WHO<br />MAKE THINGS REAL.</h2>
+        <p>이미지 없이도 성립하도록 숫자, 역할, 키워드 중심의 카드로 만들었어.</p>
+      </div>
+
+      <div class="speaker-grid">
+        <article class="speaker-card">
+          <div class="speaker-index mono">01</div>
+          <div class="speaker-shape shape-one" aria-hidden="true"></div>
+          <div class="speaker-copy">
+            <span class="mono">BRAND DESIGN</span>
+            <h3>Speaker Name</h3>
+            <p>브랜드의 핵심을 한 문장과 한 장면으로 정리하는 방법.</p>
+            <a href="#event">PROFILE ↗</a>
+          </div>
+        </article>
+        <article class="speaker-card dark-card">
+          <div class="speaker-index mono">02</div>
+          <div class="speaker-shape shape-two" aria-hidden="true"></div>
+          <div class="speaker-copy">
+            <span class="mono">MOTION</span>
+            <h3>Speaker Name</h3>
+            <p>화려함보다 설득력을 남기는 모션 디렉팅 프로세스.</p>
+            <a href="#event">PROFILE ↗</a>
+          </div>
+        </article>
+        <article class="speaker-card acid-card">
+          <div class="speaker-index mono">03</div>
+          <div class="speaker-shape shape-three" aria-hidden="true"></div>
+          <div class="speaker-copy">
+            <span class="mono">AI / CREATIVE</span>
+            <h3>Speaker Name</h3>
+            <p>AI를 결과가 아니라 워크플로우로 활용하는 방식.</p>
+            <a href="#event">PROFILE ↗</a>
+          </div>
+        </article>
+        <article class="speaker-card blue-card">
+          <div class="speaker-index mono">04</div>
+          <div class="speaker-shape shape-four" aria-hidden="true"></div>
+          <div class="speaker-copy">
+            <span class="mono">PRODUCTION</span>
+            <h3>Speaker Name</h3>
+            <p>화면에서 만든 디자인을 실제 결과물로 안정적으로 옮기는 법.</p>
+            <a href="#event">PROFILE ↗</a>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <!-- Slide 4: Comparison -->
-    <section class="slide slide-agenda" id="slide-3" data-narration="코칭은 우리가 익숙한 티칭과 어떻게 다를까요? 우리회사에서 고객을 만날 때 대부분 티칭 방식을 사용합니다. Moldflow 사용법을 가르치고, PADS 기능을 설명합니다. 하지만 티칭은 일방향입니다. 코칭은 다릅니다. 고객이 직접 생각하고 발견합니다. 예를 들어 '이 해석 결과를 어떻게 해석하시겠어요?'라고 물으면 고객이 스스로 생각합니다. 그 과정에서 고객은 더 깊이 이해하게 되고, 우리 솔루션의 가치를 스스로 발견합니다.">
-        <div class="page-header">이디앤씨 2026 월요발표</div>
-        <span class="section-number">03</span>
-        <div class="slide-content">
-            <h2 class="section-title">코칭 vs 티칭 vs 멘토링</h2>
-            <div class="comparison-container">
-                <div class="comparison-box">
-                    <h3 class="comparison-title">📚 티칭 (기존 방식)</h3>
-                    <ul class="comparison-list">
-                        <li>✦ 솔루션 기능을 설명</li>
-                        <li>✦ 우리가 답을 알려줌</li>
-                        <li>✦ 일방향 소통</li>
-                        <li>✦ 표준화된 교육 내용</li>
-                        <li>✦ 만족감은 우리에게</li>
-                    </ul>
-                </div>
-                <div class="vs-circle">VS</div>
-                <div class="comparison-box highlight">
-                    <h3 class="comparison-title">🎯 코칭 (새로운 접근)</h3>
-                    <ul class="comparison-list">
-                        <li>✦ 고객이 스스로 발견</li>
-                        <li>✦ 질문으로 인사이트 도출</li>
-                        <li>✦ 쌍방향 대화</li>
-                        <li>✦ 고객 맞춤형 접근</li>
-                        <li>✦ 만족감은 고객에게</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="flow-container">
-                <div class="flow-item"><strong>카운셀링</strong><br><small style="color:var(--gray)">과거 문제 해결</small></div>
-                <div class="flow-arrow">→</div>
-                <div class="flow-item"><strong>멘토링</strong><br><small style="color:var(--gray)">경험 전수</small></div>
-                <div class="flow-arrow">→</div>
-                <div class="flow-item highlight"><strong>코칭</strong><br><small>미래 목표 달성</small></div>
-            </div>
+    <section class="temperature-test section-grid" aria-labelledby="tempTitle">
+      <div class="section-label mono">04 / INTERACTION</div>
+      <div class="temperature-copy">
+        <span class="eyebrow-pill">LIVE CREATIVE CHECK</span>
+        <h2 id="tempTitle">지금 네 아이디어는<br />몇 도야?</h2>
+        <p>버튼을 눌러 현재 프로젝트 상태를 골라봐. 이 영역은 투표, 설문, 티켓 선택 UI로 바꿔도 돼.</p>
+      </div>
+
+      <div class="temperature-panel">
+        <div class="temperature-readout">
+          <span id="temperatureValue">72</span><small>°C</small>
         </div>
-        <div class="page-footer">코칭을 통한 성장 : 함께 일하는 방식을 바꾸다</div>
+        <div class="temperature-meter" aria-hidden="true"><span id="temperatureMeter"></span></div>
+        <div class="temperature-options" id="temperatureOptions">
+          <button type="button" data-temp="42">아직 아이디어 수집 중</button>
+          <button type="button" data-temp="72" class="active">방향이 잡히는 중</button>
+          <button type="button" data-temp="91">프로토타입 제작 중</button>
+          <button type="button" data-temp="100">출시 직전</button>
+        </div>
+      </div>
     </section>
 
-    <!-- Slide 5: STAR Model -->
-    <section class="slide slide-agenda" id="slide-4" data-narration="STAR 대화모델을 소개합니다. STAR는 Subject, Target, Action, Result의 약자로, CiT코칭연구소에서 개발하여 검증된 모델입니다. 첫 번째 S는 Subject, 주제 확인입니다. '오늘 어떤 부분에 대해 이야기하고 싶으세요?' 두 번째 T는 Target, 목표 설정입니다. '얻고 싶은 결과는 무엇인가요?' 세 번째 A는 Action, 행동 탐색입니다. '어떤 방법들이 있을까요?' 네 번째 R은 Result, 실행 약속입니다. '먼저 무엇부터 해보시겠어요?'">
-        <div class="page-header">이디앤씨 2026 월요발표</div>
-        <span class="section-number">04</span>
-        <div class="slide-content">
-            <h2 class="section-title">STAR™ 코칭 대화모델</h2>
-            <p class="intro-text">고객 상담과 기술지원에 바로 적용할 수 있는 검증된 대화 프레임워크</p>
-            <div class="star-container">
-                <div class="star-item"><div class="star-letter">S</div><div class="star-word">Subject</div><div class="star-korean">주제 확인</div><p class="star-desc">"오늘 어떤 부분에 대해<br>이야기하고 싶으세요?"</p></div>
-                <div class="star-item"><div class="star-letter">T</div><div class="star-word">Target</div><div class="star-korean">목표 설정</div><p class="star-desc">"얻고 싶은 결과는<br>무엇인가요?"</p></div>
-                <div class="star-item"><div class="star-letter">A</div><div class="star-word">Action</div><div class="star-korean">행동 탐색</div><p class="star-desc">"어떤 방법들이<br>있을까요?"</p></div>
-                <div class="star-item"><div class="star-letter">R</div><div class="star-word">Result</div><div class="star-korean">실행 약속</div><p class="star-desc">"먼저 무엇부터<br>해보시겠어요?"</p></div>
-            </div>
-        </div>
-        <div class="page-footer">코칭을 통한 성장 : 함께 일하는 방식을 바꾸다</div>
+    <section class="event section-grid" id="event" aria-labelledby="eventTitle">
+      <div class="section-label mono">05 / EVENT</div>
+      <div class="event-title-wrap">
+        <p class="mono">SAVE THE DATE</p>
+        <h2 id="eventTitle">MAKE IT<br />HAPPEN.</h2>
+      </div>
+
+      <dl class="event-data">
+        <div><dt>DATE</dt><dd>2026. 08. 20 — 21</dd></div>
+        <div><dt>VENUE</dt><dd>YOUR VENUE / HALL 01</dd></div>
+        <div><dt>PASS</dt><dd>₩00,000 / 1 DAY</dd></div>
+        <div><dt>SEATS</dt><dd>LIMITED</dd></div>
+      </dl>
+
+      <a class="register-stamp" href="mailto:hello@example.com">
+        <span>REGISTER</span>
+        <strong>↗</strong>
+      </a>
     </section>
 
-    <!-- Slide 6: Case Study 1 - New Customer Sales -->
-    <section class="slide slide-content-page" id="slide-5" data-narration="신규 고객 상담 시 코칭 기법을 어떻게 활용할까요? 금형 업체에서 Moldflow 도입을 검토하러 오셨습니다. 기존 방식이라면 바로 Moldflow 기능과 장점을 설명했을 것입니다. 하지만 코칭 방식으로 접근해 봅시다. '현재 사출 해석을 어떻게 진행하고 계신가요?', '가장 큰 어려움은 무엇인가요?', '해석 결과로 어떤 문제를 해결하고 싶으신가요?' 이렇게 하면 고객이 스스로 자신의 필요를 인식하게 되고, 우리가 제안하는 솔루션의 가치를 더 깊이 이해합니다.">
-        <div class="page-header">이디앤씨 2026 월요발표</div>
-        <span class="section-number">05</span>
-        <div class="slide-content">
-            <h2 class="section-title">🎯 사례 1: 신규 고객 상담에 코칭 적용</h2>
-            <p class="intro-text">솔루션을 설명하기 전에, 고객이 스스로 진짜 필요를 발견하도록 돕습니다</p>
-            <div class="case-container">
-                <div class="case-box sales">
-                    <div class="case-badge">AUTODESK Moldflow</div>
-                    <h3 class="case-title">금형 업체 Moldflow 도입 상담</h3>
-                    <div class="case-scenario"><div class="case-scenario-title">📋 상황</div><p>금형 제조 업체에서 사출 해석 솔루션 도입 검토 중<br>기존 방식: 바로 Moldflow 기능과 장점 설명</p></div>
-                    <div class="coaching-approach">
-                        <div class="coaching-approach-title">💬 코칭 접근 질문</div>
-                        <div class="coaching-question">"현재 사출 해석을 어떻게 진행하고 계신가요?"</div>
-                        <div class="coaching-question">"가장 큰 어려움은 무엇인가요?"</div>
-                        <div class="coaching-question">"해석 결과로 어떤 문제를 해결하고 싶으신가요?"</div>
-                    </div>
-                    <div class="coaching-result"><div class="coaching-result-title">✅ 기대 효과</div><p>고객이 스스로 필요 인식 → 솔루션 가치 깊이 이해 → 파트너 관계 구축</p></div>
-                </div>
-                <div class="case-box sales">
-                    <div class="case-badge">SIEMENS PADS</div>
-                    <h3 class="case-title">전자 업체 PADS 도입 상담</h3>
-                    <div class="case-scenario"><div class="case-scenario-title">📋 상황</div><p>PCB 설계 업체에서 회로 설계 솔루션 전환 검토 중<br>기존 방식: PADS 기능 데모 및 가격 설명</p></div>
-                    <div class="coaching-approach">
-                        <div class="coaching-approach-title">💬 코칭 접근 질문</div>
-                        <div class="coaching-question">"현재 설계 프로세스에서 가장 시간이 많이 걸리는 부분은?"</div>
-                        <div class="coaching-question">"이상적인 설계 환경은 어떤 모습인가요?"</div>
-                        <div class="coaching-question">"새 솔루션에서 꼭 필요한 기능 3가지는?"</div>
-                    </div>
-                    <div class="coaching-result"><div class="coaching-result-title">✅ 기대 효과</div><p>고객 맞춤형 제안 → 불필요한 설명 최소화 → 의사결정 가속화</p></div>
-                </div>
-            </div>
-        </div>
-        <div class="page-footer">코칭을 통한 성장 : 함께 일하는 방식을 바꾸다</div>
-    </section>
+    <section class="faq" id="faq" aria-labelledby="faqTitle">
+      <div class="faq-head section-grid">
+        <div class="section-label mono">06 / FAQ</div>
+        <h2 id="faqTitle">QUESTIONS,<br />ANSWERED.</h2>
+      </div>
 
-    <!-- Slide 7: Case Study 2 - Technical Support -->
-    <section class="slide slide-content-page" id="slide-6" data-narration="기존 고객 기술지원 시 코칭 기법을 어떻게 활용할까요? Moldflow 기술지원 요청이 왔습니다. 고객이 해석 결과에서 변형이 너무 크게 나온다고 합니다. 기존 방식이라면 바로 해결책을 제시했을 것입니다. 하지만 코칭 방식으로 접근하면 다릅니다. '어떤 해석 조건을 설정하셨나요?', '이 결과가 실제 성형품과 비교하면 어떤 차이가 있나요?', '다른 조건으로 시도해볼 수 있는 것은 무엇일까요?' 이렇게 하면 고객의 문제 해결 역량이 향상되고, 같은 문제로 반복 문의가 줄어듭니다.">
-        <div class="page-header">이디앤씨 2026 월요발표</div>
-        <span class="section-number">06</span>
-        <div class="slide-content">
-            <h2 class="section-title">🔧 사례 2: 기술지원에 코칭 적용</h2>
-            <p class="intro-text">답을 바로 주기보다, 고객이 스스로 문제를 해결하도록 돕습니다</p>
-            <div class="case-container">
-                <div class="case-box support">
-                    <div class="case-badge">Moldflow 기술지원</div>
-                    <h3 class="case-title">해석 결과 변형 문제 지원</h3>
-                    <div class="case-scenario"><div class="case-scenario-title">📋 상황</div><p>고객: "해석에서 변형이 너무 크게 나와요"<br>기존 방식: 바로 해결책 제시 (메시 조정, 냉각 조건 변경)</p></div>
-                    <div class="coaching-approach">
-                        <div class="coaching-approach-title">💬 코칭 접근 질문</div>
-                        <div class="coaching-question">"어떤 해석 조건을 설정하셨나요?"</div>
-                        <div class="coaching-question">"이 결과가 실제 성형품과 비교하면 어떤 차이가 있나요?"</div>
-                        <div class="coaching-question">"다른 조건으로 시도해볼 수 있는 것은 무엇일까요?"</div>
-                    </div>
-                    <div class="coaching-result"><div class="coaching-result-title">✅ 기대 효과</div><p>고객 문제해결 역량 향상 → 반복 문의 감소 → 스스로 해결한 만족감</p></div>
-                </div>
-                <div class="case-box support">
-                    <div class="case-badge">Inventor 기술지원</div>
-                    <h3 class="case-title">조립품 구속 오류 지원</h3>
-                    <div class="case-scenario"><div class="case-scenario-title">📋 상황</div><p>고객: "조립품에서 구속조건이 자꾸 충돌해요"<br>기존 방식: 원격 접속해서 직접 수정해줌</p></div>
-                    <div class="coaching-approach">
-                        <div class="coaching-approach-title">💬 코칭 접근 질문</div>
-                        <div class="coaching-question">"어떤 순서로 구속조건을 적용하셨나요?"</div>
-                        <div class="coaching-question">"충돌이 발생하는 부품들의 공통점이 있나요?"</div>
-                        <div class="coaching-question">"이전에 비슷한 상황을 해결한 경험이 있으신가요?"</div>
-                    </div>
-                    <div class="coaching-result"><div class="coaching-result-title">✅ 기대 효과</div><p>고객 이해도 상승 → 유사 문제 스스로 해결 → 장기적 신뢰 구축</p></div>
-                </div>
-            </div>
-        </div>
-        <div class="page-footer">코칭을 통한 성장 : 함께 일하는 방식을 바꾸다</div>
+      <div class="faq-list">
+        <details>
+          <summary>이 템플릿은 어떤 행사에 쓸 수 있어?<span>+</span></summary>
+          <p>세미나, 교내 행사, 해커톤, 전시, 동아리 모집, 포트폴리오 쇼케이스 등 섹션형 랜딩 페이지가 필요한 곳에 맞춰 쓰면 돼.</p>
+        </details>
+        <details>
+          <summary>색상이나 타이포를 쉽게 바꿀 수 있어?<span>+</span></summary>
+          <p>style.css 상단의 CSS 변수만 바꾸면 주요 색상과 여백 체계를 한 번에 바꿀 수 있게 구성했어.</p>
+        </details>
+        <details>
+          <summary>이미지를 넣으려면 어디를 수정하면 돼?<span>+</span></summary>
+          <p>speaker-shape 요소를 실제 img 태그로 교체하거나 background-image를 적용하면 돼. 카드 레이아웃은 그대로 유지돼.</p>
+        </details>
+        <details>
+          <summary>모바일에서도 작동해?<span>+</span></summary>
+          <p>헤더 메뉴, 타임테이블, 카드, FAQ, 버튼 배치를 900px와 640px 기준으로 재배치하도록 반응형 스타일을 포함했어.</p>
+        </details>
+      </div>
     </section>
+  </main>
 
-    <!-- Slide 8: Core Skills -->
-    <section class="slide slide-content-page" id="slide-7" data-narration="코칭의 핵심 스킬은 네 가지입니다. 첫째, 경청입니다. 고객이 말하는 내용뿐 아니라 그 뒤에 숨겨진 진짜 니즈와 감정까지 파악합니다. 고객이 Moldflow 기능에 불만을 말할 때, 그 뒤에는 납기 압박이나 품질 스트레스가 있을 수 있습니다. 둘째, 질문입니다. '왜'보다 '어떻게', '무엇'으로 질문합니다. 셋째, 인정입니다. 고객이 이룬 것, 노력하는 것을 진심으로 인정합니다. 넷째, 피드백입니다. 비판이 아니라 성장을 돕는 건설적인 피드백을 전달합니다.">
-        <div class="page-header">이디앤씨 2026 월요발표</div>
-        <span class="section-number">07</span>
-        <div class="slide-content">
-            <h2 class="section-title">코칭 핵심 스킬</h2>
-            <div class="skill-cards">
-                <div class="skill-card"><div class="skill-icon">👂</div><h4 class="skill-name">경청</h4><p class="skill-desc">고객의 말 뒤에 숨겨진<br>진짜 니즈와 감정까지<br>파악하기</p></div>
-                <div class="skill-card"><div class="skill-icon">❓</div><h4 class="skill-name">질문</h4><p class="skill-desc">'왜'보다 '어떻게',<br>'무엇'으로 질문해<br>스스로 발견하게 돕기</p></div>
-                <div class="skill-card"><div class="skill-icon">👏</div><h4 class="skill-name">인정</h4><p class="skill-desc">고객이 이룬 것,<br>노력하는 것을<br>진심으로 인정하기</p></div>
-                <div class="skill-card"><div class="skill-icon">💬</div><h4 class="skill-name">피드백</h4><p class="skill-desc">비판이 아니라<br>성장을 돕는<br>건설적 피드백</p></div>
-            </div>
-            <div class="highlight-box"><p>💡 <strong>우리회사 적용 포인트</strong><br>"고객의 불만 뒤에는 납기 압박, 품질 스트레스가 있을 수 있습니다. 표면적 요청이 아닌 진짜 필요를 파악하세요."</p></div>
-        </div>
-        <div class="page-footer">코칭을 통한 성장 : 함께 일하는 방식을 바꾸다</div>
-    </section>
+  <footer class="footer section-grid">
+    <div class="footer-brand">CREATIVE<br />HEAT</div>
+    <div>
+      <p class="mono">CONTACT</p>
+      <a href="mailto:hello@example.com">hello@example.com ↗</a>
+    </div>
+    <div>
+      <p class="mono">SOCIAL</p>
+      <a href="#top">INSTAGRAM ↗</a><br />
+      <a href="#top">BEHANCE ↗</a>
+    </div>
+    <a class="back-top" href="#top">BACK TO TOP ↑</a>
+  </footer>
 
-    <!-- Slide 9: 3Cs Model -->
-    <section class="slide slide-content-page" id="slide-8" data-narration="CiT코칭연구소의 3Cs 철학입니다. 첫 번째 C는 Curiosity, 호기심입니다. 판단하지 않고 순수한 호기심으로 고객을 바라봅니다. 두 번째 C는 Commitment, 헌신입니다. 고객의 성공에 진심으로 헌신합니다. 단순히 솔루션을 판매하는 것이 아니라 고객이 원하는 결과를 얻도록 끝까지 함께합니다. 세 번째 C는 Courage, 용기입니다. 때로는 '이 설계 방식은 문제가 될 수 있습니다'라고 용기 있게 말하는 것도 진정한 파트너십입니다.">
-        <div class="page-header">이디앤씨 2026 월요발표</div>
-        <span class="section-number">08</span>
-        <div class="slide-content">
-            <h2 class="section-title">3Cs 코칭 철학</h2>
-            <p class="intro-text">고객과의 진정한 파트너십을 구축하는 세 가지 핵심 철학</p>
-            <div class="three-cs-container">
-                <div class="cs-item"><div class="cs-letter">C</div><div class="cs-word">Curiosity</div><div class="cs-korean">호기심</div></div>
-                <div class="cs-item"><div class="cs-letter">C</div><div class="cs-word">Commitment</div><div class="cs-korean">헌신</div></div>
-                <div class="cs-item"><div class="cs-letter">C</div><div class="cs-word">Courage</div><div class="cs-korean">용기</div></div>
-            </div>
-            <div class="highlight-box" style="margin-top:60px"><p><strong>호기심</strong>으로 고객의 진짜 필요를 파악하고, <strong>헌신</strong>으로 고객의 성공을 끝까지 함께하며, <strong>용기</strong>로 불편한 진실도 전달합니다.</p></div>
-        </div>
-        <div class="page-footer">코칭을 통한 성장 : 함께 일하는 방식을 바꾸다</div>
-    </section>
-
-    <!-- Slide 10: Quote -->
-    <section class="slide slide-quote" id="slide-9" data-narration="코칭은 고객 스스로 생각하고 자신 안에 있는 답을 퍼 올리는 마중물입니다. 우리회사가 가진 Moldflow, Inventor, PADS에 대한 전문성은 물론 중요합니다. 하지만 그 전문성을 어떻게 전달하느냐가 더 중요합니다. 일방적으로 설명하면 고객은 금방 잊어버립니다. 하지만 고객이 스스로 발견하면 오래 기억합니다. 우리가 전문가로서 모든 답을 알고 있어도, 고객이 스스로 답을 찾도록 돕는 것이 더 큰 가치를 만듭니다.">
-        <div class="page-header">이디앤씨 2026 월요발표</div>
-        <div class="slide-content">
-            <div class="quote-mark">"</div>
-            <p class="quote-text">코칭은 고객이 스스로 생각하고<br>자신 안에 있는 답을 퍼 올리는 <strong>마중물</strong>이다.<br><br>전문가로서 모든 답을 알아도,<br><strong>고객이 스스로 발견하게 돕는 것</strong>이 더 큰 가치를 만든다.</p>
-            <p class="quote-source">— 우리회사가 진정한 파트너가 되는 길</p>
-        </div>
-        <div class="page-footer">코칭을 통한 성장 : 함께 일하는 방식을 바꾸다</div>
-    </section>
-
-    <!-- Slide 11: New Year Application -->
-    <section class="slide slide-agenda" id="slide-10" data-narration="2026년 새해를 맞아 우리회사 임직원들의 개인적 성장에도 코칭을 적용해 봅시다. 개인 목표 설정에 스스로에게 파워풀한 질문을 해보세요. '올해 정말 이루고 싶은 것은?', '그것이 이루어지면 어떤 모습일까?' 성장 마인드셋을 갖추세요. '모름에서 오는 가능성', '잘하지 않아도 괜찮아'. 새로운 시도를 두려워하지 마세요. 동료와 함께 성장하세요. 어려운 미팅 전에 동료와 코칭 대화를 나눠보세요.">
-        <div class="page-header">이디앤씨 2026 월요발표</div>
-        <span class="section-number">09</span>
-        <div class="slide-content">
-            <h2 class="section-title">🎊 2026년, 새해에 코칭 적용하기</h2>
-            <p class="intro-text">우리회사 임직원의 개인적 성장을 위한 셀프 코칭 & 상호 코칭</p>
-            <div class="new-year-grid">
-                <div class="new-year-item"><div class="new-year-icon">🎯</div><h4 class="new-year-title">개인 목표 설정</h4><p class="new-year-desc">"올해 정말 이루고 싶은 것은?"<br>"그것이 이루어지면 어떤 모습일까?"<br>"왜 그것이 나에게 중요한가?"<br>스스로에게 파워풀한 질문하기</p></div>
-                <div class="new-year-item"><div class="new-year-icon">🌱</div><h4 class="new-year-title">성장 마인드셋</h4><p class="new-year-desc">"모름에서 오는 가능성"<br>"잘하지 않아도 괜찮아"<br>"깃털같이 가볍게"<br>새로운 시도를 두려워하지 않기</p></div>
-                <div class="new-year-item"><div class="new-year-icon">🤝</div><h4 class="new-year-title">동료와 함께 성장</h4><p class="new-year-desc">어려운 미팅 전 동료와 코칭 대화<br>서로의 강점 발견하고 인정하기<br>우리회사 임직원끼리 상호 코칭<br>함께의 힘으로 성장하기</p></div>
-            </div>
-        </div>
-        <div class="page-footer">코칭을 통한 성장 : 함께 일하는 방식을 바꾸다</div>
-    </section>
-
-    <!-- Slide 12: Action Plan -->
-    <section class="slide slide-content-page" id="slide-11" data-narration="우리회사에서 바로 실천할 수 있는 구체적인 행동 네 가지입니다. 첫째, 고객 미팅에서 질문 먼저 하기. 솔루션 설명 전에 '현재 어떤 상황인지', '가장 큰 어려움이 무엇인지' 먼저 질문하세요. 둘째, 기술지원 시 코칭 질문. 바로 답 주기보다 '어떤 설정을 하셨나요?' 물어보세요. 셋째, 동료 간 상호 코칭. 어려운 프로젝트 전에 동료와 10분간 코칭 대화를 나눠보세요. 넷째, 주간 미팅에서 인정 실천. 동료가 잘한 점 한 가지씩 인정해 주세요.">
-        <div class="page-header">이디앤씨 2026 월요발표</div>
-        <span class="section-number">10</span>
-        <div class="slide-content">
-            <h2 class="section-title">우리회사에서의 실천</h2>
-            <p class="intro-text">내일부터 바로 실천할 수 있는 구체적인 행동</p>
-            <div class="action-grid">
-                <div class="action-card"><div class="action-number">1</div><div class="action-content"><h4>고객 미팅에서 질문 먼저</h4><p>솔루션 설명 전에 "현재 어떤 상황인지", "가장 큰 어려움이 무엇인지" 먼저 질문하기. 5분 투자로 진짜 니즈 파악.</p></div></div>
-                <div class="action-card"><div class="action-number">2</div><div class="action-content"><h4>기술지원 시 코칭 질문</h4><p>바로 답 주기보다 "어떤 설정을 하셨나요?", "다른 방법으로 시도해보신 것은?" 질문하기.</p></div></div>
-                <div class="action-card"><div class="action-number">3</div><div class="action-content"><h4>동료 간 상호 코칭</h4><p>어려운 프로젝트나 미팅 전에 동료와 10분간 코칭 대화. 생각 정리와 더 좋은 접근법 발견.</p></div></div>
-                <div class="action-card"><div class="action-number">4</div><div class="action-content"><h4>주간 미팅에서 인정 실천</h4><p>주간 미팅에서 동료가 잘한 점, 성장한 점 한 가지씩 인정하기. 작은 인정이 큰 동기부여.</p></div></div>
-            </div>
-            <div class="highlight-box"><p>🚀 <strong>우리회사 27년의 노하우 + 코칭 = 고객과의 더 깊은 파트너십</strong></p></div>
-        </div>
-        <div class="page-footer">코칭을 통한 성장 : 함께 일하는 방식을 바꾸다</div>
-    </section>
-
-    <!-- Slide 13: Closing -->
-    <section class="slide slide-closing" id="slide-12" data-narration="오늘 발표를 마무리하겠습니다. 2026년 새해, 코칭과 함께 새로운 시작을 해봅시다. 우리회사는 1998년 설립 이래 27년간 SIEMENS와 AUTODESK의 공식 파트너로서 대한민국 제조산업의 성장을 함께 이끌어왔습니다. 여기에 코칭이라는 새로운 무기를 더하면 어떨까요? 단순히 솔루션을 판매하는 것이 아니라 고객이 스스로 성장하도록 돕는 진정한 파트너가 될 수 있습니다. 오늘 제가 말씀드린 것 중 하나만 기억하시고 실천해 보세요. 코칭을 코칭답게, 우리회사를 더 빛나게. 경청해 주셔서 감사합니다.">
-        <div class="page-header">이디앤씨 2026 월요발표</div>
-        <div class="slide-content">
-            <h2 class="closing-title">우리회사의 27년 전문성에<br>코칭을 더합니다</h2>
-            <p class="closing-subtitle">"솔루션 판매자가 아닌, 고객 성장의 파트너로"<br>코칭을 코칭답게, 우리회사를 더 빛나게</p>
-            <div class="cit-badge"><div class="cit-text">교육 이수 기관</div><div class="cit-name">CiT코칭연구소 | 3Cs Basic 과정</div></div>
-            <div class="partner-badges" style="margin-top:25px">
-                <div class="partner-badge siemens" style="background:rgba(255,255,255,.15)">SIEMENS 공식 파트너</div>
-                <div class="partner-badge autodesk" style="background:rgba(255,255,255,.15)">AUTODESK 공식 파트너</div>
-            </div>
-            <p style="font-size:1.35rem;opacity:.95;font-weight:500;margin-top:30px">🌟 <strong>고객의 성공이 우리회사의 성공입니다</strong></p>
-            <div class="thank-you">THANK YOU</div>
-        </div>
-        <div class="page-footer">코칭을 통한 성장 : 함께 일하는 방식을 바꾸다</div>
-    </section>
-
-    <script>
-        const slides=document.querySelectorAll('.slide'),navDots=document.querySelectorAll('.nav-dot'),narrationPanel=document.getElementById('narrationPanel'),narrationText=document.getElementById('narrationText');let isNarrationOpen=!1;function scrollToSlide(e){slides[e].scrollIntoView({behavior:'smooth'})}function updateNavigation(){const e=window.scrollY,t=window.innerHeight;slides.forEach((n,a)=>{const o=n.offsetTop,i=o+n.offsetHeight;e>=o-t/2&&e<i-t/2&&(navDots.forEach(e=>e.classList.remove('active')),navDots[a].classList.add('active'),isNarrationOpen&&updateNarration(a))})}function updateNarration(e){const t=slides[e].getAttribute('data-narration');narrationText.textContent=t||'이 슬라이드에는 나레이션이 없습니다.'}function toggleNarration(){isNarrationOpen=!isNarrationOpen,narrationPanel.classList.toggle('active'),isNarrationOpen&&slides.forEach((e,t)=>{const n=e.offsetTop,a=n+e.offsetHeight;window.scrollY>=n-window.innerHeight/2&&window.scrollY<a-window.innerHeight/2&&updateNarration(t)})}window.addEventListener('scroll',updateNavigation),document.addEventListener('keydown',e=>{const t=[...slides].findIndex(e=>{const t=e.getBoundingClientRect();return t.top>=-100&&t.top<window.innerHeight/2});('ArrowDown'===e.key||'PageDown'===e.key||' '===e.key)&&(e.preventDefault(),t<slides.length-1&&scrollToSlide(t+1)),('ArrowUp'===e.key||'PageUp'===e.key)&&(e.preventDefault(),t>0&&scrollToSlide(t-1)),('n'===e.key||'N'===e.key)&&toggleNarration()});
-    </script>
+  <script src="./script.js"></script>
 </body>
 </html>
